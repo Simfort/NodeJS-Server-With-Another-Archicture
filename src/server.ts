@@ -2,9 +2,9 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
-import { PORT } from "./constants/variables.ts";
-import { authRouter } from "./routes/auth.route.ts";
-import { postRouter } from "./routes/post.route.ts";
+import { PORT } from "./shared/constants/variables.ts";
+import { authRouter } from "./modules/auth/auth.route.ts";
+import { postRouter } from "./modules/post/post.route.ts";
 
 const app = express();
 

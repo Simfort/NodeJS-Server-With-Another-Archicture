@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import db from "../db/db.ts";
-import AuthService from "../services/auth.service.ts";
-import PostService from "../services/post.service.ts";
+import AuthService from "../auth/auth.service.ts";
+import PostService from "./post.service.ts";
+import db from "../../shared/db.ts";
 
 export const createPost = async (req: Request, res: Response) => {
   try {

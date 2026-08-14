@@ -1,9 +1,5 @@
 import { Router } from "express";
-import {
-  createPost,
-  deletePost,
-  getPost,
-} from "../controllers/posts.controller.ts";
+import { createPost, deletePost, getPost } from "./posts.controller.ts";
 
 export const postRouter = Router();
 

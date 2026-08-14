@@ -1,11 +1,5 @@
 import { Router } from "express";
-import {
-  auth,
-  deleteUser,
-  login,
-  logout,
-  signup,
-} from "../controllers/auth.controller.ts";
+import { auth, deleteUser, login, logout, signup } from "./auth.controller.ts";
 
 export const authRouter = Router();
 

@@ -1,10 +1,10 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import type { User } from "../types/types.ts";
-import db from "../db/db.ts";
-import { SECRET_TOKEN } from "../constants/variables.ts";
-import AuthError from "../errors/AuthError.ts";
+import type { User } from "./types.ts";
 import { randomUUID } from "node:crypto";
+import db from "../../shared/db.ts";
+import AuthError from "../../shared/errors/AuthError.ts";
+import { SECRET_TOKEN } from "../../shared/constants/variables.ts";
 
 export default class AuthService {
   static async login({
