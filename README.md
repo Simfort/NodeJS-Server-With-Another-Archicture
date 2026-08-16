@@ -11,8 +11,7 @@ Demo of 3 architectures in separate branches: layered, modular, microkernel. Sam
 ## 🚀 Quick Start
 
 ```bash
-git clone <repo-url>
-cd node-arch-showcase
+git clone https://github.com/Simfort/NodeJS-Server-With-Another-Archicture.git .
 npm install
 npm run start
 ```
