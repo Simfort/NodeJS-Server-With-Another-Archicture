@@ -6,5 +6,5 @@ export const authRouter = Router();
 authRouter.get("/", auth);
 authRouter.post("/signup", signup);
 authRouter.post("/login", login);
-authRouter.get("/logout", logout);
+authRouter.post("/logout", logout);
 authRouter.delete("/", deleteUser);
