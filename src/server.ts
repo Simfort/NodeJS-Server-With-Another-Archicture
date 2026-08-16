@@ -1,21 +1,31 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-
 import { PORT } from "./constants/variables.ts";
-import { authRouter } from "./routes/auth.route.ts";
-import { postRouter } from "./routes/post.route.ts";
+import PluginLoader from "./core/plugin-loader.ts";
+import { join } from "node:path";
 
 const app = express();
+const loader = new PluginLoader();
 
-app.use(cors());
-app.use(cookieParser());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+async function startServer() {
+  app.use(cors());
+  app.use(cookieParser());
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
 
-app.use("/auth", authRouter);
-app.use("/post", postRouter);
+  const pluginsDir = join(import.meta.dirname, "plugins");
+  await loader.loadPlugin(pluginsDir);
+  const plugins = loader.plugins;
 
-app.listen(PORT, () => {
-  console.log("http://localhost:3000");
-});
+  for (const plugin of plugins) {
+    await plugin.initialize();
+    const router = plugin.getRouter();
+    app.use(router);
+  }
+
+  app.listen(PORT, () => {
+    console.log("http://localhost:3000");
+  });
+}
+startServer().catch(console.error);

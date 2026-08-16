@@ -1,9 +1,9 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import type { User } from "../types/types.ts";
-import db from "../db/db.ts";
-import { SECRET_TOKEN } from "../constants/variables.ts";
-import AuthError from "../errors/AuthError.ts";
+import type { User } from "../../types/types.ts";
+import db from "../../db/db.ts";
+import { SECRET_TOKEN } from "../../constants/variables.ts";
+import AuthError from "../../errors/AuthError.ts";
 import { randomUUID } from "node:crypto";
 
 export default class AuthService {

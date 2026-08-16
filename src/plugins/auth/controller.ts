@@ -3,10 +3,10 @@ import {
   COOKIE_OPTION_SESSION,
   EMAIL_EXIST_ERROR_MESSAGE,
   JWT_ERROR_MESSAGE,
-} from "../constants/variables.ts";
-import db from "../db/db.ts";
-import AuthService from "../services/auth.service.ts";
-import AuthError from "../errors/AuthError.ts";
+} from "../../constants/variables.ts";
+import db from "../../db/db.ts";
+import AuthService from "./service.ts";
+import AuthError from "../../errors/AuthError.ts";
 
 export const signup = async (req: Request, res: Response) => {
   try {

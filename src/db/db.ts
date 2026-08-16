@@ -1,5 +1,6 @@
 import Database from "better-sqlite3";
-import { Posts, Users } from "../models/users.ts";
+import { Posts } from "../plugins/post/model.ts";
+import { Users } from "../plugins/auth/model.ts";
 
 const db = new Database("posts.db");
 db.exec(Users);
