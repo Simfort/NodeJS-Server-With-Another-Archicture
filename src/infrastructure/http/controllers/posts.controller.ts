@@ -1,18 +1,25 @@
 import type { Request, Response } from "express";
-import db from "../db/db.ts";
-import AuthService from "../services/auth.service.ts";
-import PostService from "../services/post.service.ts";
+import PostRepository from "../../repositories/post.repository.ts";
+import { CreatePostUseCase } from "../../../application/post/createPost.use-case.ts";
+import AuthRepository from "../../repositories/auth.repository.ts";
+import { AuthUseCase } from "../../../application/auth/auth.use-case.ts";
+import db from "../../db/db.ts";
+
+const postService = new PostRepository();
+const authService = new AuthRepository();
+const authUseCase = new AuthUseCase(authService);
+const createUseCase = new CreatePostUseCase(postService);
 
 export const createPost = async (req: Request, res: Response) => {
   try {
     const { title, description } = await req.body;
     const sessionToken = req.cookies["session-token"];
     if (!sessionToken) return res.status(404).json({ error: "Not authorized" });
-    const row = AuthService.checkAuth(sessionToken);
+    const row = authUseCase.execute(sessionToken);
     if (!row?.username) {
       return res.status(404).json({ error: "Not authorized" });
     }
-    PostService.create({ title, description, user_id: row.id });
+    createUseCase.execute({ title, description, user_id: row.id });
     return res.status(200).json({ message: "Post success created" });
   } catch (error) {
     console.error(error);

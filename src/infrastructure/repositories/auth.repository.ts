@@ -1,13 +1,14 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import type { User } from "../types/types.ts";
-import db from "../db/db.ts";
-import { SECRET_TOKEN } from "../constants/variables.ts";
-import AuthError from "../errors/AuthError.ts";
 import { randomUUID } from "node:crypto";
+import db from "../db/db.ts";
+import { SECRET_TOKEN } from "../../shared/constants/variables.ts";
+import type AuthService from "../../core/services/auth.service.ts";
+import type { User } from "../../core/domain/user.ts";
+import AuthError from "../../shared/errors/AuthError.ts";
 
-export default class AuthService {
-  static async login({
+export default class AuthRepository implements AuthService {
+  async login({
     email,
     password,
   }: Pick<User, "password" | "email">): Promise<string> {
@@ -33,7 +34,7 @@ export default class AuthService {
     }
   }
 
-  static async signup({
+  async signup({
     username,
     email,
     password,
@@ -50,7 +51,7 @@ export default class AuthService {
     return JWTToken;
   }
 
-  static checkAuth(token: string): Pick<User, "username" | "id"> {
+  checkAuth(token: string): Pick<User, "username" | "id"> {
     const data = jwt.verify(token, SECRET_TOKEN) as Pick<
       User,
       "username" | "email"
@@ -65,5 +66,13 @@ export default class AuthService {
       .get(data.email, data.username) as Pick<User, "username" | "id">;
 
     return row;
+  }
+  delete(id: string) {
+    db.prepare(
+      `--sql
+        DELETE FROM Users
+        WHERE id=? 
+        `,
+    ).run(id);
   }
 }

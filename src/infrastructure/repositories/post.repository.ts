@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
-import db from "../db/db.ts";
-import type { Post } from "../types/types.ts";
 
-export default class PostService {
-  static create({
+import type { Post } from "../../core/domain/post.ts";
+import db from "../db/db.ts";
+import type PostService from "../../core/services/post.service.ts";
+
+export default class PostRepository implements PostService {
+  create({
     title,
     description,
     user_id,

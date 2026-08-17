@@ -1,4 +1,4 @@
-import db from "../../src/db/db.ts";
+import db from "../../src/infrastructure/db/db.ts";
 
 export async function deleteUser(email: string) {
   db.prepare(
